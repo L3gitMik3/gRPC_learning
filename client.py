@@ -1,6 +1,13 @@
 
-import grpc
 import os
+
+try:
+    import grpc
+except ImportError as exc:
+    raise SystemExit(
+        "gRPC could not load. Activate the project virtual environment and "
+        "resolve Windows Application Control policy for cygrpc.pyd."
+    ) from exc
 
 import inventory_pb2
 import inventory_pb2_grpc
